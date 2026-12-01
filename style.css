@@ -389,3 +389,70 @@ tbody tr:hover {
   .form-grid { grid-template-columns: 1fr !important; }
   .grid-kpi { grid-template-columns: 1fr !important; }
 }
+
+
+/* =================================
+   FILE UPLOAD DATASET
+================================= */
+
+.file-upload-wrapper {
+  width: 100%;
+  margin: 15px 0;
+}
+
+.file-upload-label {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  width: 100%;
+  padding: 18px;
+  border: 2px dashed #cbd5e1;
+  border-radius: 12px;
+  background: #f8fafc;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-sizing: border-box;
+}
+
+.file-upload-label:hover {
+  border-color: var(--primary);
+  background: #f1f5ff;
+}
+
+.file-upload-icon {
+  font-size: 30px;
+}
+
+.file-upload-text {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1;
+}
+
+.file-upload-text strong {
+  font-size: 14px;
+  color: #1e293b;
+}
+
+.file-upload-text small {
+  font-size: 12px;
+  color: #64748b;
+}
+
+.file-upload-button {
+  padding: 9px 16px;
+  background: var(--primary);
+  color: white;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.selected-file-name {
+  margin-top: 10px;
+  font-size: 13px;
+  color: #64748b;
+  overflow-wrap: anywhere;
+}
