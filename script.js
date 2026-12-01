@@ -33,15 +33,14 @@ const KRITERIA = [
 let dataset = [];
 let results = null;
 
-// Menampilkan matriks hanya jika CSV sudah diimpor
+// Menampilkan matriks keputusan selama dataset tersedia
 function updateDataPageVisibility() {
   const matrixCard = document.getElementById('matrixDataCard');
 
   if (!matrixCard) return;
 
-  const sudahImport = localStorage.getItem('spk_saw_topsis_imported') === 'true';
-
-  matrixCard.style.display = sudahImport ? 'block' : 'none';
+  matrixCard.style.display =
+    dataset && dataset.length > 0 ? 'block' : 'none';
 }
 
 // ==========================================
@@ -133,10 +132,7 @@ function updateUI() {
 
   if (!card || !tbody) return;
 
-  const isImported =
-    localStorage.getItem('spk_saw_topsis_imported') === 'true';
-
-  if (!isImported || !dataset || dataset.length === 0) {
+  if (!dataset || dataset.length === 0) {
     card.style.display = 'none';
     tbody.innerHTML = '';
     return;
@@ -398,21 +394,6 @@ if (top5TableBody) {
 
 function runManualCalc(e) {
   e.preventDefault();
-
-  // CEK STATUS IMPORT DATASET
-  const isImported =
-    localStorage.getItem('spk_saw_topsis_imported') === 'true';
-
-  if (!isImported) {
-    document.getElementById('manualResultArea').style.display = 'none';
-
-    showToast(
-      'Silakan import dataset terlebih dahulu sebelum menghitung!',
-      'error'
-    );
-
-    return;
-  }
 
   // Pastikan dataset tersedia
   if (!dataset || dataset.length === 0) {
